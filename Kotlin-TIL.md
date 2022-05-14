@@ -40,7 +40,7 @@ fun main(args: Array<String>) {
 > Second initializer block: Dos
 ### secondary constructors
 - primary constructor가 없는 경우
-```kotiln
+```kotlin
 class Node {
   private var children: MutableList<Node> = mutableListOf<Node>()
 
