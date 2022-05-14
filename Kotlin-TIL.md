@@ -35,8 +35,11 @@ fun main(args: Array<String>) {
 }
 ```
 > First property: Uno
+>
 > First initializer block: Uno
+>
 > Second property: Dos
+>
 > Second initializer block: Dos
 ### secondary constructors
 - primary constructor가 없는 경우
