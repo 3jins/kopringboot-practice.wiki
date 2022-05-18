@@ -64,3 +64,54 @@ class Cat(private val color: Color) {
 ```
 ### default constructor
 - 아무 생성자도 명시적으로 작성하지 않은 경우, 파라미터를 받지 않는 primary constructor가 생성됨.
+
+## Companion Object
+### No `static` in Kotlin
+- `static` 상수나 함수가 필요한 경우 클래스 바깥(패키지 내)에 선언하여 사용. 다음 두 코드는 동일하게 동작.
+```java
+// java
+package com.sejin.test;
+
+public class Test {
+  public static final String MY_CONSTANT = "메롱";
+
+  public static String test() {
+    return "메롱";
+  }
+}
+```
+```kotlin
+// kotlin
+package com.sejin.test
+
+const val MY_CONSTANT = "메롱"
+
+test(): String {
+  return "메롱"
+}
+```
+### 자바와 동일한 방식으로 사용하기: Companion Object
+- 다음의 상황에서 사용
+  - 특정 클래스와 밀접한 연관이 있는 경우
+```kotlin
+package com.sejin.test
+
+class Test {
+  companion object {
+    const val MY_CONSTANT = "메롱"
+    
+    test(): String {
+      return "메롱"
+    }
+  }
+}
+```
+
+## const vs val
+### const
+- 컴파일타임에 결정되어 고정
+- 생성자의 파라미터로 받는 것도 불가능
+- 자바의 `static final` 포지션
+### val
+- 런타임에 결정되어 고정
+- 자바의 `final` 포지션
